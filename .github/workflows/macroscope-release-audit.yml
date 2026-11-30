@@ -1,0 +1,19 @@
+name: Macroscope Release Audit
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+permissions:
+  contents: read
+  id-token: write
+jobs:
+  release-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - id: macroscope
+        uses: prassoai/macroscope-actions/run@5ffc27dc4aa49b9e750892d5ae92e4fbd0f40f0f
+        with:
+          repository: ${{ github.repository }}
+          agent: Release Audit
+          commit: ${{ github.event.pull_request.head.sha }}
+          base: ${{ github.event.pull_request.base.sha }}
+          additional-instructions: Focus on changes to the release process.
